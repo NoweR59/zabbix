@@ -39,7 +39,9 @@ foreach ($jobs_by_hypervisor as $hypervisor => $hypervisor_jobs) {
         ]),
         $tag('div', 'hiolle-veeam-job-stats', [
             $tag('span', 'hiolle-veeam-stat', $job['duration']),
-            $tag('span', 'hiolle-veeam-stat', $job['size'])
+            !empty($job['has_transfer_counters'])
+                ? $tag('span', 'hiolle-veeam-stat', 'Traité : '.$job['processed'].' · Lu : '.$job['read'].' · Transféré : '.$job['transferred'])
+                : $tag('span', 'hiolle-veeam-stat', $job['size'])
         ]),
         $tag('div', 'hiolle-veeam-job-state', [
             $tag('span', 'hiolle-veeam-state-dot'),

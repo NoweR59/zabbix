@@ -64,7 +64,11 @@ class WidgetView extends CControllerDashboardWidgetView {
                     'repo' => $string($job['Repository'] ?? null),
                     'last' => $string($job['LastRun'] ?? null),
                     'duration' => $string($job['Duration'] ?? null),
-                    'size' => $string($job['Size'] ?? null), 'progress' => $progress
+                    'size' => $string($job['Size'] ?? null), 'progress' => $progress,
+                    'processed' => $string($job['ProcessedSize'] ?? null),
+                    'read' => $string($job['ReadSize'] ?? null),
+                    'transferred' => $string($job['TransferredSize'] ?? null),
+                    'has_transfer_counters' => array_key_exists('TransferredSize', $job)
                 ];
             }
         }
